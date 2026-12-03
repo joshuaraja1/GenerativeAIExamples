@@ -19,7 +19,7 @@ This project shows how to use NVIDIA's APIs for large language models with Llama
 
 ### Getting started
 To run this code, make sure you have environment variables set for the following:
-- `NVIDIA_API_KEY` for access to NVIDIA LLM APIs (required). You can set this by running `export NVIDIA_API_KEY="nvapi-*******************"`. If you don't have an API key, follow [these instructions](https://github.com/NVIDIA/GenerativeAIExamples/blob/main/docs/api-catalog.md#get-an-api-key-for-the-accessing-models-on-the-api-catalog) to sign up for an NVIDIA AI Foundation developer account and obtain access.
+- `NVIDIA_API_KEY` for access to NVIDIA LLM APIs (required). You can set this by running `export NVIDIA_API_KEY="nvapi-*******************"`. If you don't have an API key, follow [these instructions](../../README.md#try-it-now) to get one from the NVIDIA API Catalog.
 
 
 - `PERPLEXITY_API_KEY` (optional) if you are interested in using Perplexity to answer queries using the web. 
