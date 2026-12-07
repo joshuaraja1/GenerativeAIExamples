@@ -20,6 +20,7 @@ import streamlit as st
 from openai import OpenAI
 import matplotlib.pyplot as plt
 from typing import List, Any, Optional
+from data_loading import load_uploaded_data
 
 # === Configuration ===
 # Global configuration
@@ -457,7 +458,7 @@ def main():
 
         st.markdown(f"<medium>Powered by <a href='{display_config.MODEL_URL}'>{display_config.MODEL_PRINT_NAME}</a></medium>", unsafe_allow_html=True)
         
-        file = st.file_uploader("Choose CSV", type=["csv"], key="csv_uploader")
+        file = st.file_uploader("Choose CSV or Excel", type=["csv", "xlsx", "xls"], key="csv_uploader")
         
         # Update configuration if model changed
         if selected_model != st.session_state.current_model:
@@ -495,15 +496,26 @@ def main():
         
         if file:
             if ("df" not in st.session_state) or (st.session_state.get("current_file") != file.name):
-                st.session_state.df = pd.read_csv(file)
-                st.session_state.current_file = file.name
-                st.session_state.messages = []
-                # Generate insights with the current model
-                with st.spinner("Generating dataset insights …"):
-                    try:
-                        st.session_state.insights = DataInsightAgent(st.session_state.df)
-                    except Exception as e:
-                        st.error(f"Error generating insights: {str(e)}")
+                try:
+                    dataset = load_uploaded_data(file)
+                except Exception as exc:
+                    # Do not show results from a previously uploaded file on parse failure.
+                    for key in ("df", "current_file", "insights"):
+                        st.session_state.pop(key, None)
+                    st.session_state.messages = []
+                    st.session_state.plots = []
+                    st.error(f"Could not read {file.name}: {exc}")
+                else:
+                    st.session_state.df = dataset
+                    st.session_state.current_file = file.name
+                    st.session_state.pop("insights", None)
+                    st.session_state.messages = []
+                    st.session_state.plots = []
+                    with st.spinner("Generating dataset insights …"):
+                        try:
+                            st.session_state.insights = DataInsightAgent(dataset)
+                        except Exception as exc:
+                            st.error(f"Error generating insights: {exc}")
             # Ensure insights exist even if they weren't generated properly
             elif "insights" not in st.session_state:
                 with st.spinner("Generating dataset insights …"):
@@ -526,7 +538,7 @@ def main():
             else:
                 st.warning("No insights available.")
         else:
-            st.info("Upload a CSV to begin chatting with your data.")
+            st.info("Upload a CSV or Excel file to begin chatting with your data.")
 
     with right:
         st.header("Chat with your data") 
