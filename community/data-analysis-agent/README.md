@@ -5,7 +5,7 @@ An interactive, agentic data analysis application that leverages advanced LLM re
 ## Overview
 
 This repository contains a Streamlit application that demonstrates a complete workflow for data analysis:
-1. **Data Upload**: Upload CSV files for analysis
+1. **Data Upload**: Upload CSV and Excel files for analysis
 2. **Natural Language Queries**: Ask questions about your data in plain English
 3. **Automated Visualization**: Generate relevant plots and charts
 4. **Transparent Reasoning**: Get detailed explanations of the analysis process
@@ -71,7 +71,7 @@ Learn more about the models [here](https://developer.nvidia.com/blog/build-enter
 
 3. Use the application:
    - Select a model from the dropdown menu
-   - Upload a CSV file (e.g., the Titanic dataset)
+   - Upload a CSV or Excel file (`.csv`, `.xlsx`, or `.xls`; the first worksheet is used for Excel)
    - Ask questions in natural language
    - View results, visualizations, and detailed reasoning
 
